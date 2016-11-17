@@ -133,16 +133,13 @@ $ sudo nano /etc/init.d/nagios
 Adicionar as linhas: 
 
 
-
+<pre>
 DESC="Nagios"
-
 NAME=nagios
-
 DAEMON=/usr/local/nagios/bin/$NAME
-
 DAEMON_ARGS="-d /usr/local/nagios/etc/nagios.cfg"
-
 PIDFILE=/usr/local/nagios/var/$NAME.lock
+</pre>
 
 ##### 9.Altere as permissões do arquivo nagios
 
