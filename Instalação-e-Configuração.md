@@ -200,9 +200,9 @@ $ sudo vim /usr/local/nagios/etc/servers/clients.cfg
 
 Para cada cliente as sequintes configurações devem ser incluídas:
 
-<code>
+<pre>
 define host{
-use                             linux-server
+use                             linux-server <br>
 host_name                       server.unixmen.local
 alias                           server
 address                         192.168.1.104
@@ -211,6 +211,6 @@ check_period                    24x7
 notification_interval           30
 notification_period             24x7
 }
-</code>
+</pre>
 
 Em address, deve ser inserido o endereço IP do cliente a ser monitorado. O parâmetro host_name refere-se ao nome do host que será monitorado.
