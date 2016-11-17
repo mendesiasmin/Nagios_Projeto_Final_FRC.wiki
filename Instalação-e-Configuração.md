@@ -151,3 +151,41 @@ $ sudo chmod +x /etc/init.d/nagios
 ##### 10.Iniciar o serviço do Nagios
 
 $ sudo /etc/init.d/nagios start
+
+## Acesso a Inteface
+
+* localhost/nagios
+* Usuário: nagiosadmin
+* Senha cadastrada na criação do usuário nagios
+
+## Adicionando Clientes para o monitoramento
+
+Para ter um computador monitorado pelo Nagios é necessário ter instalado no dispositivo os pacotes **nrepe** - Nagios Remote Plugin Executor - e o **nagios-plugin**. Abaixo segue uma lista com os comandos de instalação para diferentes sistemas operacionas. No caso da execução deste projeto, os testes de monitoramento foram realizados em outros computadores da distribuição Ubuntu.
+
+* CentOS/RHEL/Scientifc Linux
+
+$ yum install epel-release
+
+* CentOS 6.x
+
+$ yum install nrpe nagios-plugins-all openssl
+
+* Debian/Ubuntu
+
+$ sudo apt-get update
+
+$ sudo apt-get install nagios-nrpe-server nagios-plugins
+
+## Configuração dos serviços de Monitoramento de um Cliente
+
+##### 1.Abrir o arquivo sudo nrpe.cfg
+
+$ sudo vim /etc/nagios/nrpe.cfg
+
+##### 2.Inserir o IP do host a ser monitorado
+
+Deve-se editar a linha allowed-hosts, como a exemplificada abaixo. O primeiro IP é local, referente ao servidor Nagios, e o segundo deve ser alterado com o IP do dispositivo gerenciável.
+
+allowed_hosts=127.0.0.1 192.168.1.103
+
+
