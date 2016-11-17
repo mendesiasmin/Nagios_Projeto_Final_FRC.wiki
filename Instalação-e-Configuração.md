@@ -19,7 +19,7 @@ $ sudo apt-get install build-essential libgd2-xpm-dev apache2-utils unzip
 
 <https://www.nagios.org/>
 
-#### Instalaçao do Nagios
+## Instalaçao do Nagios
 
 ##### 1.Criar o usuário Nagios e senha
 
@@ -75,7 +75,7 @@ $ sudo htpasswd -c /usr/local/nagios/etc/htpasswd.users nagiosadmin
 
 $ sudo service apache2 restart
 
-#### Instalaçao do Plugin
+## Instalaçao do Plugin
 
 ##### 1.Descompacte o arquivo do plugin
 
@@ -93,7 +93,7 @@ $ sudo make
 
 $ sudo make install
 
-#### Configuração do Nagios
+## Configuração do Nagios
 
 ##### 1. Editar o arquivo contacts.conf
 Acesse com um editor o arquivo **contacts.conf** e configure o Nagios para o respectivo e-mail do administrador.
