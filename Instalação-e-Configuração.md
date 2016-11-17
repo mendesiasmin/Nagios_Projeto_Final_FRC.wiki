@@ -160,15 +160,7 @@ $ sudo /etc/init.d/nagios start
 
 ## Adicionando Clientes para o monitoramento
 
-Para ter um computador monitorado pelo Nagios é necessário ter instalado no dispositivo os pacotes **nrepe** - Nagios Remote Plugin Executor - e o **nagios-plugin**. Abaixo segue uma lista com os comandos de instalação para diferentes sistemas operacionas. No caso da execução deste projeto, os testes de monitoramento foram realizados em outros computadores da distribuição Ubuntu.
-
-* CentOS/RHEL/Scientifc Linux
-
-$ yum install epel-release
-
-* CentOS 6.x
-
-$ yum install nrpe nagios-plugins-all openssl
+Para ter um computador monitorado pelo Nagios é necessário ter instalado no dispositivo os pacotes **nrepe** - Nagios Remote Plugin Executor - e o **nagios-plugin**. No caso da execução deste projeto, os testes de monitoramento foram realizados em outros computadores da distribuição Ubuntu.
 
 * Debian/Ubuntu
 
@@ -182,10 +174,51 @@ $ sudo apt-get install nagios-nrpe-server nagios-plugins
 
 $ sudo vim /etc/nagios/nrpe.cfg
 
-##### 2.Inserir o IP do host a ser monitorado
-
-Deve-se editar a linha allowed-hosts, como a exemplificada abaixo. O primeiro IP é local, referente ao servidor Nagios, e o segundo deve ser alterado com o IP do dispositivo gerenciável.
+##### 2.Configurar o IP do servidor Nagios
 
 allowed_hosts=127.0.0.1 192.168.1.103
 
+##### 3.Reinicializar o nrep-nagios
 
+$ sudo /etc/init.d/nagios-nrpe-server restart
+
+##### 4.Abrir o arquivo de configuração nagios.cfg
+
+$ sudo vim /usr/local/nagios/etc/nagios.cfg
+
+##### 5.Descomentar a seguinte linha
+
+cfg_dir=/usr/local/nagios/etc/servers
+
+##### 6.Criar o diretórios servers
+
+$ sudo mkdir /usr/local/nagios/etc/servers
+
+##### 7.Criar o arquivo de configuração referente aos clientes
+
+$ sudo vim /usr/local/nagios/etc/servers/clients.cfg
+
+Para cada cliente as sequintes configurações devem ser incluídas:
+
+<code>
+define host{
+
+use                             linux-server
+
+host_name                       server.unixmen.local
+
+alias                           server
+
+address                         192.168.1.104
+
+max_check_attempts              5
+
+check_period                    24x7
+
+notification_interval           30
+
+notification_period             24x7
+
+} </code>
+
+Em address, deve ser inserido o endereço IP do cliente a ser monitorado. O parâmetro host_name refere-se ao nome do host que será monitorado.
