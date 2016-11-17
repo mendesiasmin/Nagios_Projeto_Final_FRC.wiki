@@ -211,3 +211,37 @@ notification_period             24x7
 </pre>
 
 Em address, deve ser inserido o endereço IP do cliente a ser monitorado. O parâmetro host_name refere-se ao nome do host que será monitorado.
+
+##### 8.Reinicie o serviço Nagios
+
+$ sudo /etc/init.d/nagios restart
+
+Após esta etapa, ao atualizar a página de interface do Nagios será possível vizualizar o dispositivo cadastrado e verificar se o mesmo encontra-se ou não conectado a rede.
+
+## Definição de Serviços
+
+##### 1.Abrir o arquivo de configuração de clientes
+
+$ $ sudo vim /usr/local/nagios/etc/servers/clients.cfg
+
+##### 2.Designar os serviços de monitoramento
+
+Com base na estrutura apresentada abaixo, é possível configurar os serviços que serão monitorados para cada cliente. Vários serviços diferentes podem ser configurados para cada host, de acordo com as necessidades do administrador.
+
+<pre>
+define service {
+        use                             generic-service
+        host_name                       server.unixmen.local
+        service_description             SSH
+        check_command                   check_ssh
+        notifications_enabled           0
+        }
+</pre>
+
+##### 3.Reiniciar o Nagios
+
+$ sudo /etc/init.d/nagios restart
+
+Após essa configuração, é recomendado esperar cerca de um minuto e meio para que a aplicação se estabeleça. Assim, ao atualizar a página do Nagios será possível vizualizar os devidos serviços cadastrados.
+
+$ sudo /etc/init.d/nagios restart
